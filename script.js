@@ -8,7 +8,35 @@ import { all_carts, btn_cancel, modal_edit , btn_cancel_ajout, modal_ajout ,
       edit_exposition,edit_quantity,edit_price,edit_image,edit_name_error,
       edit_scientificName_error,edit_quantity_error,edit_price_error,
       edit_image_error,update_submit, btns,search_plants,
-       filter_category,filter_sort} from "./dom.js";
+       filter_category,filter_sort, ref, total_q, total_prix,city,
+       temperature,wind,precipitation,weather_advice,search_city  } from "./dom.js";
+       import {meteo} from "./api.js";
+       add_meteo("safi");
+const weather_data = {city: null, city_input: null};
+function met_event(){
+    city.addEventListener("change", ()=>{  
+        search_city.value = "";
+        add_meteo(city.value)
+    })
+    search_city.addEventListener("change", ()=>{
+        if(search_city.value.trim()){
+        add_meteo(search_city.value.trim())
+    }
+    })
+}
+met_event()
+async function add_meteo(ville){
+    const data_meteo = await meteo(ville);
+    if(!data_meteo){
+        return;
+    }
+    temperature.textContent = `${data_meteo.current.temperature_2m} °C`;
+    precipitation.textContent = `${data_meteo.current.precipitation} mm`;
+    wind.textContent = `${data_meteo.current.wind_speed_10m} km/h`;
+    console.log(data_meteo.current);
+console.log(data_meteo.current.precipitation);
+}
+
 let plantes = [];
 async function get_data(){
     try{
@@ -24,7 +52,7 @@ async function get_data(){
     }
 }
 plantes = await get_data();
-
+ const meteo_data  = await meteo() 
 function manipilation_color(classe) {
     classe.forEach(function(btn) {
         btn.addEventListener("click", function() {
@@ -39,6 +67,17 @@ function manipilation_color(classe) {
         });
     });
 }
+function reference(data){
+    let c = 0;
+    for(const d of data.plants){
+        if(d.quantity > 0)
+        {
+            c++;
+        }
+    }
+    return c;
+}
+
 manipilation_color(btns)
 function ajout_palants(){
     ajout_submit.addEventListener("click", (e) =>{
@@ -102,7 +141,6 @@ function ajout_palants(){
     })
 }
 let plante_who_edited = null;
- data.plants.sort((a, b) => a.name.localeCompare(b.name));
 function update_cart(data){
      plante_who_edited = data;
      plant_id.value = data.id;
@@ -228,36 +266,65 @@ function add_carts(data){
             }
             all_carts.append(card);
 }
-function sort_order(method){
+function sort_order(data,method){
     if(method === "Nom A-Z"){
-        return [...plantes.plants].sort((a, b) => a.name.localeCompare(b.name));
+        return [...data].sort((a, b) => a.name.localeCompare(b.name));
     }
-    if(method === "Prix croissant"){
-        return [...plantes.plants].sort((a,b) => a.price - b.price)
+    else if(method === "Nom Z-A"){
+        return [...data].sort((a, b) => b.name.localeCompare(a.name));
+    }
+    else if(method === "Prix croissant"){
+        return [...data].sort((a,b) => a.price - b.price)
     }
     else if(method === "Prix décroissant"){
-        return [...plantes.plants].sort((a,b) => b.price - a.price)
+        return [...data].sort((a,b) => b.price - a.price)
     }
     else if(method === "Quantité croissante"){
-        return [...plantes.plants].sort((a,b) => a.quantity - b.quantity)   
+        return [...data].sort((a,b) => a.quantity - b.quantity)
     }
-    else if(method === "Quantité décroissant"){
-        return [...plantes.plants].sort((a,b) => b.quantity - a.quantity)
+    else if(method === "Quantité décroissante"){
+        return [...data].sort((a,b) => b.quantity - a.quantity)
     }
+    return data;
 }
+const list = { name: "", category: "", order: "Nom A-Z" };
+function lisner(){
+    filter_sort.addEventListener("change", () => {
+        list.order = filter_sort.value;
+        filter_carts();
+    });
+    search_plants.addEventListener("input", () => {
+        list.name = search_plants.value.trim().toLowerCase();
+        filter_carts();
+    });
+    filter_category.addEventListener("change", () => {
+        list.category = filter_category.value;
+        filter_carts();
+    });
+}
+
 confirme_delete.addEventListener("click", () =>{
-            all_carts.innerHTML = "";
+            
             plantes.plants = plantes.plants.filter(item => item.id !== to_save_who_delet)
             modal_delet.classList.add("hidden")
+            all_carts.innerHTML = "";
             afich_carts(plantes)
             to_save_who_delet = null
         })
-        let choice = "Toutes les catégories";
 function filter_carts(){
+    
     all_carts.innerHTML = "";
-    for(const c of plantes.plants)
-    if(((c.category === "Toutes les catégories" || c.category === choice)){}
+    const filtred = plantes.plants.filter(c => {
+    return (list.category === "" || c.category === list.category) && (c.name.toLowerCase().includes(list.name))
+    })
+    const sorted = sort_order(filtred, list.order);
+    all_carts.innerHTML = "";
+
+    afich_carts({plants:sorted})
 }
+lisner()
+filter_carts()
+
 function modal_seprime(clas, modal){ 
 clas.addEventListener("click", () => {
             modal.classList.toggle("hidden")
@@ -279,7 +346,29 @@ close_modal(btn_cancel, modal_edit);
 close_modal(btn_cancel_ajout, modal_ajout)
 open_modal(ajout, modal_ajout)
  function afich_carts(data){
+    ref.textContent = reference(data);
+total_prix.textContent = data.plants.reduce((acc, item)=>{   
+return acc + item.price;
+},0)
+total_q.textContent = data.plants.reduce((acc, item)=>{   
+return acc + item.quantity;
+},0)
+    all_carts.innerHTML = "";
+    if(data.plants.length === 0){
+        const c = document.createElement("div")
+        c.className = "col-span-3 w-full min-h-[300px] flex flex-col items-center justify-center text-center";
+         c.innerHTML = `
+            <i class="fa-solid fa-seedling text-5xl text-green-300 mb-4"></i>
+            <p class="text-gray-500 text-lg font-medium">Aucune plante trouvée</p>
+            <p class="text-gray-400 text-sm mt-2">
+                Essayez de modifier votre recherche ou vos filtres.
+            </p>
+        `
+all_carts.append(c);
+return        
+    }
     data.plants.forEach(element => {
+
         add_carts(element)
     });
 }
