@@ -13,21 +13,22 @@
         <h1 class="text-2xl font-bold text-green-700">FloraDesk</h1>
     </div>
     <nav class="flex items-center gap-8">
-        <a href="#" class="border bg-green-200/70 rounded-md px-3 py-2">Tableau de bord</a>
-        <a href="#" class="hover:text-green-600 transition">Météo</a>
-        <a href="#" class="hover:text-green-600 transition">Inventaire</a>
+        <a  href="#home" class=" navbtn hover:text-green-600 transition">Tableau de bord</a>
+        <a href="#met" class=" navbtn hover:text-green-600 transition">Météo</a>
+        <a href="#carts" class=" navbtn hover:text-green-600 transition">Inventaire</a>
     </nav>
     <div>
-        <button class="bg-green-600 hover:bg-green-700 text-white rounded-md px-4 py-2 transition button_ajout">
+        <button  class="bg-green-600 hover:bg-green-700 text-white rounded-md px-4 py-2 transition button_ajout">
             + Ajouter une plante
-        </button>
+        </button >
     </div>
 
 </div>
-    </header>
-    <main class="m-10">
+    </header >
+    <main id="home"  class="m-10">
+      <section id="met"></section>
         <div class="gap-30">
-        <div class=" text-2xl font-bold"> <h1>Inventaire de la pépiniére</h1></div>
+        <div  class=" text-2xl font-bold"> <h1>Inventaire de la pépiniére</h1></div>
         <div class="grid grid-cols-3 gap-10 my-10">
             <div class="flex flex-col border rounded-md p-5">
                 <p class="opacity-60">Reférences</p>
@@ -43,7 +44,8 @@
             </div>
         </div>
         </div>
-        <section class="bg-white rounded-2xl p-3 shadow-sm">
+        </section >
+        <section  class="bg-white rounded-2xl p-3 shadow-sm">
     <div class="flex items-center gap-6 bg-green-100 rounded-xl p-4">
         <div class="flex flex-col gap-1">
             <label class="text-xs text-gray-500">Ville</label>
@@ -122,33 +124,33 @@
             <input
                 type="text"
                 placeholder="Rechercher par nom commun ou scientifique"
-                class="w-full border border-gray-200 rounded-md px-3 py-2 text-sm outline-none focus:border-green-500"
+                class=" search_plants w-full border border-gray-200 rounded-md px-3 py-2 text-sm outline-none focus:border-green-500"
             >
         </div>
         <div class="w-1/4">
-            <select class="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white outline-none focus:border-green-500">
-                <option value="">Toutes les catégories</option>
-                <option>Plantes d'intérieur</option>
-                <option>Plantes d'extérieur</option>
-                <option>Arbres</option>
-                <option>Fleurs</option>
-                <option>Plantes grasses</option>
+            <select class="  w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white outline-none focus:border-green-500">
+                <option class=" filter_category" value="">Toutes les catégories</option>
+                <option class=" filter_category" value="Aromatique">Aromatique</option>
+                <option class=" filter_category" value="Plante d'intérieur">Plante d'intérieur</option>
+                <option class=" filter_category" value="Arbre fruitier">Arbre fruitier</option>
+                <option class=" filter_category" value="Succulente">Succulente</option>
+                <option class=" filter_category" value="Plante ornementale">Plante ornementale</option>
             </select>
         </div>
         <div class="w-1/4">
-            <select class="w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white outline-none focus:border-green-500">
-                <option value="">Nom A-Z</option>
-                <option>Nom Z-A</option>
-                <option>Prix croissant</option>
-                <option>Prix décroissant</option>
-                <option>Quantité croissante</option>
-                <option>Quantité décroissante</option>
+            <select class=" w-full border border-gray-200 rounded-md px-3 py-2 text-sm bg-white outline-none focus:border-green-500">
+                <option class=" filter_sort" value="">Nom A-Z</option>
+                <option class=" filter_sort">Nom Z-A</option>
+                <option class=" filter_sort">Prix croissant</option>
+                <option class=" filter_sort">Prix décroissant</option>
+                <option class=" filter_sort">Quantité croissante</option>
+                <option class=" filter_sort">Quantité décroissante</option>
             </select>
         </div>
     </div>
 </section>
 
-<section class="grid grid-cols-3 gap-4 my-8 all">
+<section id="carts" class="grid grid-cols-3 gap-4 my-8 all">
 </section>
 <div id="modal-delete" 
      class=" hidden fixed inset-0 z-50 flex items-center justify-center  backdrop-blur-sm p-4">
@@ -205,8 +207,8 @@
           </select>
         </div>
         <div>
-          <label for="exposition" class="block text-sm mb-1">Exposition</label>
-          <select id="exposition" class="w-full border rounded p-2 bg-white">
+          <label for="edit_exposition" class="block text-sm mb-1">Exposition</label>
+          <select id="edit_exposition" class="w-full border rounded p-2 bg-white">
             <option>Plein soleil</option>
             <option>Mi-ombre</option>
             <option>Ombre</option>
@@ -215,7 +217,7 @@
         </div>
         <div>
           <label for="quantity" class="block text-sm mb-1">Quantité</label>
-          <input id="quantity" type="text" class="w-full border rounded p-2">
+          <input id="edit_quantity" type="text" class="w-full border rounded p-2">
           <p id="quantity-error" class="text-red-600 text-sm"></p>
         </div>
         <div>
@@ -231,7 +233,7 @@
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" class="border border-green-700 text-green-800 px-4 py-2 rounded cancel">Annuler</button>
-        <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded">Enregistrer</button>
+        <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded edit_submit">Enregistrer</button>
       </div>
     </form>
 
@@ -249,18 +251,18 @@
       <input type="hidden" id="plant-id">
       <div>
         <label for="name" class="block text-sm mb-1">Nom</label>
-        <input id="name" type="text" class="w-full border rounded p-2">
-        <p id="name-error" class="text-red-600 text-sm"></p>
+        <input id="ajout_name" type="text" class="w-full border rounded p-2">
+        <p id="ajout_name-error" class="text-red-600 text-sm"></p>
       </div>
       <div>
         <label for="scientificName" class="block text-sm mb-1">Nom scientifique</label>
-        <input id="scientificName" type="text" class="w-full border rounded p-2">
-        <p id="scientificName-error" class="text-red-600 text-sm"></p>
+        <input id="ajout_scientificName" type="text" class="w-full border rounded p-2">
+        <p id="ajout_scientificName-error" class="text-red-600 text-sm"></p>
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label for="category" class="block text-sm mb-1">Catégorie</label>
-          <select id="category" class="w-full border rounded p-2 bg-white">
+          <select id="ajout_category" class="w-full border rounded p-2 bg-white">
             <option>Aromatique</option>
             <option>Plante d'intérieur</option>
             <option>Arbre fruitier</option>
@@ -269,8 +271,8 @@
           </select>
         </div>
         <div>
-          <label for="exposition" class="block text-sm mb-1">Exposition</label>
-          <select id="exposition" class="w-full border rounded p-2 bg-white">
+          <label for="ajout_exposition" class="block text-sm mb-1">Exposition</label>
+          <select id="ajout_exposition" class="w-full border rounded p-2 bg-white">
             <option>Plein soleil</option>
             <option>Mi-ombre</option>
             <option>Ombre</option>
@@ -279,23 +281,23 @@
         </div>
         <div>
           <label for="quantity" class="block text-sm mb-1">Quantité</label>
-          <input id="quantity" type="text" class="w-full border rounded p-2">
-          <p id="quantity-error" class="text-red-600 text-sm"></p>
+          <input id="ajout_quantity" type="text" class="w-full border rounded p-2">
+          <p id="ajout_quantity-error" class="text-red-600 text-sm"></p>
         </div>
         <div>
           <label for="price" class="block text-sm mb-1">Prix (DH)</label>
-          <input id="price" type="text" class="w-full border rounded p-2">
-          <p id="price-error" class="text-red-600 text-sm"></p>
+          <input id="ajout_price" type="text" class="w-full border rounded p-2">
+          <p id="ajout_price-error" class="text-red-600 text-sm"></p>
         </div>
       </div>
       <div>
-        <label for="image" class="block text-sm mb-1">URL image (optionnel)</label>
-        <input id="image" type="text" class="w-full border rounded p-2">
-        <p id="image-error" class="text-red-600 text-sm"></p>
+        <label for="image" class="block text-sm mb-1">URL image</label>
+        <input id="ajout_image" type="text" class="w-full border rounded p-2">
+        <p id="ajout_image-error" class="text-red-600 text-sm"></p>
       </div>
       <div class="flex justify-end gap-2 pt-2">
         <button type="button" class="border border-green-700 text-green-800 px-4 py-2 rounded cancel_btn">Annuler</button>
-        <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded">Ajouter</button>
+        <button type="submit" class=" ajout_submit bg-green-700 text-white px-4 py-2 rounded">Ajouter</button>
       </div>
     </form>
 

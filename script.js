@@ -1,4 +1,14 @@
-import { all_carts, btn_cancel, modal_edit , btn_cancel_ajout, modal_ajout , ajout, btn_cancel_delet, modal_delet} from "./dom.js";
+import { all_carts, btn_cancel, modal_edit , btn_cancel_ajout, modal_ajout , 
+    ajout, btn_cancel_delet, modal_delet, confirme_delete, 
+    nom, scientificName, category, exposition, quantity, ajout_name_error,
+     ajout_scientificName_error, ajout_quantity_error, ajout_price_error, 
+     regex_nom,regex_price,regex_quantity,regex_url, ajout_submit,
+      ajout_price,ajout_image, ajout_image_error, modal_update, 
+      plant_id,edit_name,edit_scientificName,edit_category,
+      edit_exposition,edit_quantity,edit_price,edit_image,edit_name_error,
+      edit_scientificName_error,edit_quantity_error,edit_price_error,
+      edit_image_error,update_submit, btns,search_plants,
+       filter_category,filter_sort} from "./dom.js";
 let plantes = [];
 async function get_data(){
     try{
@@ -6,26 +16,169 @@ async function get_data(){
     if(!responce.ok){
         throw  new Error(`HTTP ERROR ${responce.status}`)     
     }
-    const data = await responce.json();
-    return data;
+     const data = await responce.json();
+     return data
     }
     catch(error){
         console.log(error);
-
     }
 }
-async function afich(){
-     plantes = await get_data();
-    console.log(plantes.plants[0])
+plantes = await get_data();
+
+function manipilation_color(classe) {
+    classe.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+            classe.forEach(function(button) {
+                button.classList.remove(
+                    "border", "bg-green-200/70", "rounded-md", "px-3", "py-2"
+                );
+            });
+            btn.classList.add(
+                "border", "bg-green-200/70", "rounded-md", "px-3", "py-2"
+            );
+        });
+    });
 }
+manipilation_color(btns)
 function ajout_palants(){
-    const regex_nom = /^[A-Za-zÀ-ÿ ]{3,30}$/
-
+    ajout_submit.addEventListener("click", (e) =>{
+        e.preventDefault();
+        const nom_ = regex_nom.test(nom.value.trim().toLowerCase())
+        const sname = regex_nom.test(scientificName.value.trim().toLowerCase())
+        const price = regex_price.test(ajout_price.value.trim().toLowerCase())
+        const quantity_ = regex_quantity.test(quantity.value.trim().toLowerCase())
+        const image = regex_url.test(ajout_image.value.trim().toLowerCase()) || ajout_image.value.trim() === "";
+        if(!nom_)
+        {
+            ajout_name_error.textContent = "Please enter a valid plant name.";
+            ajout_name_error.classList.add("text-red-500");
+        }
+        else{
+            ajout_name_error.textContent = "";
+        }
+        if(!sname){
+            ajout_scientificName_error.textContent = "Please enter a valid scientific name."
+            ajout_scientificName_error.classList.add("text-red-500");
+        }
+        else{
+            ajout_scientificName_error.textContent = ""
+        }
+        if(!price){
+            ajout_price_error.textContent = "Please enter a valid price";
+            ajout_price_error.classList.add("text-red-500");
+        }
+        else{
+            ajout_price_error.textContent = "";
+        }
+        if(!quantity_ ){
+            ajout_quantity_error.textContent = "Please enter a valid quantity."
+             ajout_quantity_error.classList.add("text-red-500");
+        }
+        else{
+            ajout_quantity_error.textContent = "";
+        }
+        if(!image){
+            ajout_image_error.textContent = "Please enter a valid image URL.";
+            ajout_image_error.classList.add("text-red-500");
+        }
+        else{
+            ajout_image_error.textContent = "";
+        }
+       if(!nom_ || !sname || !price || !quantity_  || !image || category.value === "" || exposition.value === "" ){
+            return
+        }
+        else{
+            
+            const plante = {id:Date.now(), name:nom.value.trim().toLowerCase(), scientificName:scientificName.value.trim().toLowerCase(),
+                 category:category.value, price:Number(ajout_price.value.trim()),quantity:Number(quantity.value.trim()),
+                  exposition:exposition.value, image:ajout_image.value.trim() || "./img/image.png"}
+            plantes.plants.push(plante);
+            all_carts.innerHTML = ""; 
+            console.log(plante)
+            modal_ajout.classList.add("hidden");
+            modal_ajout.querySelector("form").reset();
+            afich_carts(plantes)
+        }
+    })
 }
+let plante_who_edited = null;
+ data.plants.sort((a, b) => a.name.localeCompare(b.name));
+function update_cart(data){
+     plante_who_edited = data;
+     plant_id.value = data.id;
+    edit_name.value = data.name;
+    edit_scientificName.value = data.scientificName;
+    edit_category.value = data.category;
+    edit_exposition.value = data.exposition;
+    edit_quantity.value = data.quantity;
+    edit_price.value = data.price;
+    edit_image.value = data.image;
+     edit_name_error.textContent = "";
+    edit_scientificName_error.textContent = "";
+    edit_quantity_error.textContent = "";
+    edit_price_error.textContent = "";
+    edit_image_error.textContent = "";
 
-afich();
+    modal_edit.classList.remove("hidden")
+    update_submit.addEventListener("click", (e) => {
+        e.preventDefault();
+
+    const nom_ = regex_nom.test(edit_name.value.trim().toLowerCase());
+    const sname = regex_nom.test(edit_scientificName.value.trim().toLowerCase());
+    const price = regex_price.test(edit_price.value.trim());
+    const quantity_ = regex_quantity.test(edit_quantity.value.trim());
+    const image = regex_url.test(edit_image.value.trim()) || edit_image.value.trim() === "";
+
+    if (!nom_) {
+        edit_name_error.textContent = "Please enter a valid plant name.";
+    } else {
+        edit_name_error.textContent = "";
+    }
+
+    if (!sname) {
+        edit_scientificName_error.textContent = "Please enter a valid scientific name.";
+    } else {
+        edit_scientificName_error.textContent = "";
+    }
+
+    if (!price) {
+        edit_price_error.textContent = "Please enter a valid price.";
+    } else {
+        edit_price_error.textContent = "";
+    }
+
+    if (!quantity_) {
+        edit_quantity_error.textContent = "Please enter a valid quantity.";
+    } else {
+        edit_quantity_error.textContent = "";
+    }
+
+    if (!image) {
+        edit_image_error.textContent = "Please enter a valid image URL.";
+    } else {
+        edit_image_error.textContent = "";
+    }
+
+    if (!nom_ || !sname || !price || !quantity_ || !image) {
+        return;
+    }
+
+    plante_who_edited.name = edit_name.value.trim().toLowerCase();
+    plante_who_edited.scientificName = edit_scientificName.value.trim().toLowerCase();
+    plante_who_edited.category = edit_category.value;
+    plante_who_edited.exposition = edit_exposition.value;
+    plante_who_edited.price = Number(edit_price.value.trim());
+    plante_who_edited.quantity = Number(edit_quantity.value.trim());
+    plante_who_edited.image = edit_image.value.trim() || "./img/image.png";
+    all_carts.innerHTML = "";
+    modal_update.classList.add("hidden");
+    modal_update.querySelector("form").reset();
+    afich_carts(plantes);
+    plante_who_edited = null;
+});
+}
+let to_save_who_delet = null
 function add_carts(data){
-
     let card = document.createElement("div")
     card.className = "border border-gray-200 rounded-xl overflow-hidden bg-white min-h-80";
     card.innerHTML = ` <div class="relative"><img class="w-full h-70 object-cover object-center" src="${data.image}" alt="">
@@ -34,7 +187,6 @@ function add_carts(data){
     </span>
 </div>
         <div class="p-3 ">
-
             <h3 class="font-bold text-gray-800">${data.name}</h3>
             <p class="text-sm italic text-gray-500 mt-1">${data.scientificName}</p>
             <div class="flex justify-between">
@@ -57,19 +209,54 @@ function add_carts(data){
                     Supprimer
                 </button>
             </div>`
-            const delet = card.querySelector(".delet");
-            modal_seprime(delet, modal_delet)
-            
             const modif = card.querySelector(".modif")
+            modif.addEventListener("click",() => {
+                update_cart(data)
+            })
+            const delet = card.querySelector(".delet");
+            delet.addEventListener("click", () => {
+            modal_delet.classList.toggle("hidden")
+            to_save_who_delet= data.id
+        })
             open_modal(modif, modal_edit)
             const stock = card.querySelector(".stock")
-            if(data.quantity <= 3){
+            if(data.quantity <= 5){
                 stock.classList.remove("hidden")
             }
             else{
                 stock.classList.add("hidden")
             }
             all_carts.append(card);
+}
+function sort_order(method){
+    if(method === "Nom A-Z"){
+        return [...plantes.plants].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    if(method === "Prix croissant"){
+        return [...plantes.plants].sort((a,b) => a.price - b.price)
+    }
+    else if(method === "Prix décroissant"){
+        return [...plantes.plants].sort((a,b) => b.price - a.price)
+    }
+    else if(method === "Quantité croissante"){
+        return [...plantes.plants].sort((a,b) => a.quantity - b.quantity)   
+    }
+    else if(method === "Quantité décroissant"){
+        return [...plantes.plants].sort((a,b) => b.quantity - a.quantity)
+    }
+}
+confirme_delete.addEventListener("click", () =>{
+            all_carts.innerHTML = "";
+            plantes.plants = plantes.plants.filter(item => item.id !== to_save_who_delet)
+            modal_delet.classList.add("hidden")
+            afich_carts(plantes)
+            to_save_who_delet = null
+        })
+        let choice = "Toutes les catégories";
+function filter_carts(){
+    all_carts.innerHTML = "";
+    for(const c of plantes.plants)
+    if(((c.category === "Toutes les catégories" || c.category === choice)){}
 }
 function modal_seprime(clas, modal){ 
 clas.addEventListener("click", () => {
@@ -88,14 +275,13 @@ function open_modal(clas, modal){
         modal.classList.remove("hidden")
     })
 }
-
 close_modal(btn_cancel, modal_edit);
 close_modal(btn_cancel_ajout, modal_ajout)
 open_modal(ajout, modal_ajout)
-async function afich_carts(data){
-    data = await get_data()
+ function afich_carts(data){
     data.plants.forEach(element => {
         add_carts(element)
     });
-    }
-    afich_carts(plantes)
+}
+ajout_palants();
+afich_carts(plantes)
