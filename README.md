@@ -15,7 +15,7 @@ Petite application web pour gérer l'inventaire d'une pépinière (plantes d'int
 - KPIs : nombre de références, quantité totale, valeur du stock en DH
 - Recherche par nom, filtre par catégorie, tri par nom, prix ou quantité
 - Météo d'une ville (API Open-Meteo) avec un conseil d'arrosage
-- Messages clairs pour le chargement, les erreurs et les listes vides
+- Messages clairs pour le  chargement, les erreurs et les listes vides
 
 ## Lancer le projet
 
