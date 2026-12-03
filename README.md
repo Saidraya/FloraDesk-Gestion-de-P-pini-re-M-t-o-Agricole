@@ -22,7 +22,7 @@ Petite application web pour gérer l'inventaire d'une pépinière (plantes d'int
 ```bash
 git clone [url du repo]
 cd floradesk
-npx serve .
+npx  serve .
 ```
 
 Il faut passer par un serveur local (Live Server, `npx serve`...) : ouvrir `index.html` directement ne marche pas, car `fetch` est bloqué sur `file://`.
