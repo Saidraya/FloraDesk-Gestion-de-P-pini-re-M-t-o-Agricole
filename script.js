@@ -9,10 +9,13 @@ import { all_carts, btn_cancel, modal_edit , btn_cancel_ajout, modal_ajout ,
       edit_scientificName_error,edit_quantity_error,edit_price_error,
       edit_image_error,update_submit, btns,search_plants,
        filter_category,filter_sort, ref, total_q, total_prix,city,
-       temperature,wind,precipitation,weather_advice,search_city,  } from "./dom.js";
+       temperature,wind,precipitation,weather_advice,search_city, error_msg_not_found  } from "./dom.js";
        import {meteo, get_data} from "./api.js";
+       import {key,get, set} from "./cash(localstorage).js"
+       let timer = 0;
        add_meteo("safi");
-const weather_data = {city: null, city_input: null};
+       const key_plantes = "plantes_key"
+
 function met_event(){
     city.addEventListener("change", ()=>{  
         search_city.value = "";
@@ -24,31 +27,60 @@ function met_event(){
     }
     })
 }
-const key = "my key";
-function get(key){
-    return JSON.parse(localStorage.getItem(key)) || [];
+
+function advice(data){
+    if(data.current.wind_speed_10m > 30){
+        weather_advice.textContent = "Attention au vent fort";
+    }
+    else if(data.current.precipitation > 0){
+       weather_advice.textContent = "N'oubliez pas votre parapluie"
+    }
+    else if(data.current.temperature_2m < 10){
+         weather_advice.textContent = "Portez des vêtements chauds.";
+    }
+    else if(data.current.temperature_2m > 30){
+        weather_advice.textContent = "Buvez beaucoup d'eau et évitez le soleil.";
+    }
+    else if(data.current.snowfall > 0){
+        weather_advice.textContent = "Soyez prudent sur les routes.";
+    }
+    else {
+        weather_advice.textContent= "Profitez de cette belle journée"
+    }
 }
-function set(key ,data){
-     localStorage.setItem(key,JSON.stringify(data))
+function afich_meteo(data){
+    temperature.textContent = `${data.current.temperature_2m} °C`;
+    precipitation.textContent = `${data.current.precipitation} mm`;
+    wind.textContent = `${data.current.wind_speed_10m} km/h`;
+    advice(data)
 }
+console.log(error_msg_not_found.textContent)
+
 
 met_event()
+
 async function add_meteo(ville){
-    const data = await meteo(ville);
+     clearInterval(timer)
+    let data = await meteo(ville, error_msg_not_found)
+    if(!data){return};
     set(key, data);
-     const data_meteo = get(key);
-    if(!data_meteo){
-        return;
+    let data_meteo = get(key)
+    afich_meteo(data_meteo)
+
+    timer = setInterval( async()=>{
+        data = await meteo(ville, error_msg_not_found)
+        if(!data){return};
+        set(key, data);
+     data_meteo= get(key);
+    afich_meteo(data_meteo)}, 1800000);
+    
     }
-    temperature.textContent = `${data_meteo.current.temperature_2m} °C`;
-    precipitation.textContent = `${data_meteo.current.precipitation} mm`;
-    wind.textContent = `${data_meteo.current.wind_speed_10m} km/h`;
-    console.log(data_meteo.current);
-console.log(data_meteo.current.precipitation);
+let plantes_data = get(key_plantes);
+
+if (!plantes_data || !plantes_data.plants) {
+    plantes_data = await get_data();
+    set(key_plantes, plantes_data);
 }
-let plantes = [];
-plantes = await get_data();
- const meteo_data  = await meteo() 
 function manipilation_color(classe) {
     classe.forEach(function(btn) {
         btn.addEventListener("click", function() {
@@ -73,7 +105,6 @@ function reference(data){
     }
     return c;
 }
-
 manipilation_color(btns)
 function ajout_palants(){
     ajout_submit.addEventListener("click", (e) =>{
@@ -122,16 +153,24 @@ function ajout_palants(){
        if(!nom_ || !sname || !price || !quantity_  || !image || category.value === "" || exposition.value === "" ){
             return
         }
+        else if((plantes_data.plants.some(item=> item.name.toLowerCase() === nom.value.trim().toLowerCase()))){
+            ajout_name_error.textContent = "Ce nom existe déjà ";
+            ajout_name_error.classList.add("text-red-500");
+            return;
+        }
         else{
             const plante = {id:Date.now(), name:nom.value.trim().toLowerCase(), scientificName:scientificName.value.trim().toLowerCase(),
                  category:category.value, price:Number(ajout_price.value.trim()),quantity:Number(quantity.value.trim()),
                   exposition:exposition.value, image:ajout_image.value.trim() || "./img/image.png"}
-            plantes.plants.push(plante);
+
+            plantes_data.plants.push(plante);
+            set(key_plantes, plantes_data);
+            let data  = get(key_plantes);
             all_carts.innerHTML = ""; 
             console.log(plante)
             modal_ajout.classList.add("hidden");
             modal_ajout.querySelector("form").reset();
-            afich_carts(plantes)
+            afich_carts(data)
         }
     })
 }
@@ -204,9 +243,11 @@ function update_cart(data){
     plante_who_edited.image = edit_image.value.trim() || "./img/image.png";
     all_carts.innerHTML = "";
     modal_update.classList.add("hidden");
-    modal_update.querySelector("form").reset();
-    afich_carts(plantes);
-    plante_who_edited = null;
+    modal_edit.querySelector("form").reset();
+    const data = get(key_plantes);
+    set(key_plantes, plantes_data);
+afich_carts(plantes_data);
+plante_who_edited = null;
 });
 }
 let to_save_who_delet = null
@@ -241,6 +282,7 @@ function add_carts(data){
                     Supprimer
                 </button>
             </div>`
+            //update
             const modif = card.querySelector(".modif")
             modif.addEventListener("click",() => {
                 update_cart(data)
@@ -299,16 +341,19 @@ function lisner(){
 
 confirme_delete.addEventListener("click", () =>{
             
-            plantes.plants = plantes.plants.filter(item => item.id !== to_save_who_delet)
+           plantes_data.plants = plantes_data.plants.filter(item => item.id !== to_save_who_delet)
             modal_delet.classList.add("hidden")
             all_carts.innerHTML = "";
-            afich_carts(plantes)
+            afich_carts(plantes_data)
+            set(key_plantes, plantes_data);
             to_save_who_delet = null
         })
+  
 function filter_carts(){
-    
+          console.log(plantes_data);
+console.log(plantes_data.plants);
     all_carts.innerHTML = "";
-    const filtred = plantes.plants.filter(c => {
+    const filtred = plantes_data.plants.filter(c => {
     return (list.category === "" || c.category === list.category) && (c.name.toLowerCase().includes(list.name))
     })
     const sorted = sort_order(filtred, list.order);
@@ -322,6 +367,7 @@ filter_carts()
 function modal_seprime(clas, modal){ 
 clas.addEventListener("click", () => {
             modal.classList.toggle("hidden")
+
         })}
         modal_seprime(btn_cancel_delet, modal_delet)
 function close_modal(clas, modal){
@@ -367,4 +413,5 @@ return
     });
 }
 ajout_palants();
-afich_carts(plantes)
+afich_carts(plantes_data)
+
