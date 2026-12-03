@@ -9,8 +9,8 @@ import { all_carts, btn_cancel, modal_edit , btn_cancel_ajout, modal_ajout ,
       edit_scientificName_error,edit_quantity_error,edit_price_error,
       edit_image_error,update_submit, btns,search_plants,
        filter_category,filter_sort, ref, total_q, total_prix,city,
-       temperature,wind,precipitation,weather_advice,search_city  } from "./dom.js";
-       import {meteo} from "./api.js";
+       temperature,wind,precipitation,weather_advice,search_city,  } from "./dom.js";
+       import {meteo, get_data} from "./api.js";
        add_meteo("safi");
 const weather_data = {city: null, city_input: null};
 function met_event(){
@@ -24,9 +24,19 @@ function met_event(){
     }
     })
 }
+const key = "my key";
+function get(key){
+    return JSON.parse(localStorage.getItem(key)) || [];
+}
+function set(key ,data){
+     localStorage.setItem(key,JSON.stringify(data))
+}
+
 met_event()
 async function add_meteo(ville){
-    const data_meteo = await meteo(ville);
+    const data = await meteo(ville);
+    set(key, data);
+     const data_meteo = get(key);
     if(!data_meteo){
         return;
     }
@@ -36,21 +46,7 @@ async function add_meteo(ville){
     console.log(data_meteo.current);
 console.log(data_meteo.current.precipitation);
 }
-
 let plantes = [];
-async function get_data(){
-    try{
-    const responce = await fetch("./plantes.json")
-    if(!responce.ok){
-        throw  new Error(`HTTP ERROR ${responce.status}`)     
-    }
-     const data = await responce.json();
-     return data
-    }
-    catch(error){
-        console.log(error);
-    }
-}
 plantes = await get_data();
  const meteo_data  = await meteo() 
 function manipilation_color(classe) {
@@ -127,7 +123,6 @@ function ajout_palants(){
             return
         }
         else{
-            
             const plante = {id:Date.now(), name:nom.value.trim().toLowerCase(), scientificName:scientificName.value.trim().toLowerCase(),
                  category:category.value, price:Number(ajout_price.value.trim()),quantity:Number(quantity.value.trim()),
                   exposition:exposition.value, image:ajout_image.value.trim() || "./img/image.png"}
@@ -160,7 +155,6 @@ function update_cart(data){
     modal_edit.classList.remove("hidden")
     update_submit.addEventListener("click", (e) => {
         e.preventDefault();
-
     const nom_ = regex_nom.test(edit_name.value.trim().toLowerCase());
     const sname = regex_nom.test(edit_scientificName.value.trim().toLowerCase());
     const price = regex_price.test(edit_price.value.trim());

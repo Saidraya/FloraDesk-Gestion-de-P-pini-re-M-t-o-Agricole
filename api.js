@@ -35,3 +35,16 @@ export async function meteo(ville){
         console.log(error)
     }
 }
+export async function get_data(){
+    try{
+    const responce = await fetch("./plantes.json")
+    if(!responce.ok){
+        throw  new Error(`HTTP ERROR ${responce.status}`)     
+    }
+     const data = await responce.json();
+     return data
+    }
+    catch(error){
+        console.log(error);
+    }
+}
