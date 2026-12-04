@@ -11,29 +11,32 @@
    <header class="sticky top-0 z-50 bg-white border-b border-black/20">
     <div class="flex flex-col md:flex-row justify-between items-center gap-4 p-4 md:p-6">
 
-        <h1 class="text-2xl font-bold text-green-700">FloraDesk</h1>
+        <h1  class="text-2xl font-bold text-green-700"> <i class="fa-sharp fa-solid fa-spa text-green-600 text-3xl
+          hover:scale-110 transition-transform duration-300
+          drop-shadow-md"></i> FloraDesk</h1>
 
         <nav class="flex items-center gap-4 md:gap-8 text-sm md:text-base">
             <a href="#met" class="navbtn hover:text-green-600 transition">Tableau de bord</a>
             <a href="#home" class="navbtn hover:text-green-600 transition">Météo</a>
             <a href="#carts" class="navbtn hover:text-green-600 transition">Inventaire</a>
         </nav>
-
         <button class="bg-green-600 hover:bg-green-700 text-white rounded-md px-4 py-2 transition button_ajout">
             + Ajouter une plante
         </button>
-
     </div>
 </header>
 <div id="met"></div>
 <section> 
     <main id="home"  class="m-4 md:m-10">
         <h1 class="text-xl md:text-2xl font-bold">
-            Inventaire de la pépinière
+            <i class="fa-duotone fa-solid fa-seedling text-green-600 text-3xl
+          hover:scale-110 transition-transform duration-300
+          drop-shadow-md"></i>  Inventaire de la pépinière
         </h1>
+        
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 my-6 md:my-10">
             <div class="flex flex-col border rounded-md p-5">
-                <p class="opacity-60">Références</p>
+                <p class="opacity-60">Références </p>
                 <h1 id="ref" class="text-green-800 text-2xl font-bold">12</h1>
             </div>
             <div class="flex flex-col border rounded-md p-5">
@@ -42,7 +45,9 @@
             </div>
             <div class="flex flex-col border rounded-md p-5">
                 <p class="opacity-60">Valeur totale</p>
-                <h1 id="totale_prix" class="text-green-800 text-2xl font-bold">9800 dh</h1>
+                <div class="flex items-center gap-4"><h1 id="totale_prix" class="text-green-800 text-2xl font-bold">9800 dh sp</h1>
+                <i class="fa-solid fa-coins text-yellow-500 text-2xl"></i></div>
+                
             </div>
         </div>
         <div> <button id="test" class="border rounded ">test</button></div>
@@ -72,6 +77,7 @@
                 <div class="flex flex-col gap-2">
                     <label for="city" class="text-sm font-semibold text-gray-800">Ville</label>
                     <select id="city" class="border border-gray-200 rounded-md px-2 py-3 text-sm bg-white/90">
+                      <option value="Safi">select ville</option>
                         <option value="Safi">Safi</option>
                         <option value="Casablanca">Casablanca</option>
                         <option value="Rabat">Rabat</option>
@@ -117,15 +123,15 @@
                     </select>
                 </div>
                 <div class="flex flex-col gap-2 rounded-xl bg-white/60 backdrop-blur-sm border border-white/50 p-3">
-                    <p class="text-sm font-semibold text-gray-700">Température</p>
+                    <p class="text-sm font-semibold text-gray-700">Température <i class="fa-duotone fa-solid fa-cloud-sun text-xl text-yellow-500"></i></p>
                     <h2 id="temperature" class="text-xl font-bold text-gray-900">-- °C</h2>
                 </div>
                 <div class="flex flex-col gap-2 rounded-xl bg-white/60 backdrop-blur-sm border border-white/50 p-3">
-                    <p class="text-sm font-semibold text-gray-700">Vent</p>
+                    <p class="text-sm font-semibold text-gray-700">Vent <i class="fa-duotone fa-solid fa-hurricane text-xl text-blue-400"></i></p>
                     <h2 id="wind" class="text-xl font-bold text-gray-900">-- km/h</h2>
                 </div>
                 <div class="flex flex-col gap-2 rounded-xl bg-white/60 backdrop-blur-sm border border-white/50 p-3">
-                    <p class="text-sm font-semibold text-gray-700">Précipitations</p>
+                    <p class="text-sm font-semibold text-gray-700">Précipitations <i class="fa-duotone fa-solid fa-umbrella"></i></p>
                     <h2 id="precipitation" class="text-xl font-bold text-gray-900">-- mm</h2>
                 </div>
             </div>
@@ -174,7 +180,7 @@
         </div>
     </div>
 </section>
-<section id="carts" class="grid grid-cols-5 gap-4 my-8 all sm:grid-cols-4">
+<section id="carts" class="grid grid-cols-2 gap-4 my-8 all sm:grid-cols-3">
 </section>
 <div id="modal-delete" 
      class=" hidden fixed inset-0 z-50 flex items-center justify-center  backdrop-blur-sm p-4">

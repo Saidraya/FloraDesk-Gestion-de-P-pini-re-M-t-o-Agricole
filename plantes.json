@@ -1,15 +1,5 @@
 {
-  "plants": [ {
-      "id": "plt-006",
-      "name": "Ficus Elastica",
-      "scientificName": "Ficus elastica",
-      "category": "Plante d'intérieur",
-      "exposition": "Lumière indirecte",
-      "watering": "Modéré",
-      "quantity": 44,
-      "price": 112,
-      "image": "https://images.unsplash.com/photo-1593691509543-c55fb32d8de5?auto=format&fit=crop&w=600&q=80"
-    },
+  "plants": [ 
     {
       "id": "plt-001",
       "name": "Menthe Verte",
@@ -76,6 +66,16 @@
       "quantity": 2,
       "price": 257,
       "image": "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=600&q=80"
+    },{
+      "id": "plt-006",
+      "name": "Ficus Elastica",
+      "scientificName": "Ficus elastica",
+      "category": "Plante d'intérieur",
+      "exposition": "Lumière indirecte",
+      "watering": "Modéré",
+      "quantity": 44,
+      "price": 112,
+      "image": "https://images.unsplash.com/photo-1593691509543-c55fb32d8de5?auto=format&fit=crop&w=600&q=80"
     },
     {
       "id": "plt-008",

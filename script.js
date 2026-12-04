@@ -14,25 +14,21 @@ import { all_carts, btn_cancel, modal_edit , btn_cancel_ajout, modal_ajout ,
        import {key,get, set} from "./cash(localstorage).js"
        let timer = 0;
        const key_plantes = "plantes_key"
-add_meteo("safi");
+       const local_save_one = get(key)
+       if(local_save_one && local_save_one.current){
+        afich_meteo(get(key))
+       }
 function met_event(){
-    const def = get(key)
-    console.log(def)
-    add_meteo(def)
     city.addEventListener("change", ()=>{  
-
         search_city.value = "";
-        add_meteo(city.value)
-      
+        add_meteo(city.value)     
     })
-
     search_city.addEventListener("change", ()=>{
         if(search_city.value.trim()){
         add_meteo(search_city.value.trim())
     }
     })
 }
-
 function advice(data){
     if(data.current.wind_speed_10m > 30){
         weather_advice.textContent = "Attention au vent fort";
@@ -252,7 +248,7 @@ plante_who_edited = null;
 let to_save_who_delet = null
 function add_carts(data){
     let card = document.createElement("div")
-    card.className = "hhh border border-gray-200 rounded-xl overflow-hidden bg-white min-h-80";
+    card.className = "border border-gray-200 rounded-xl overflow-hidden bg-white min-h-80";
     card.innerHTML = ` <div class="relative"><img class="w-full h-70 object-cover object-center" src="${data.image}" alt="">
     <span class=" stock absolute top-3 left-3 bg-red-500 text-white px-3 py-1 rounded-full text-xs hidden">
         Stock critique
@@ -262,15 +258,15 @@ function add_carts(data){
             <h3 class="font-bold text-gray-800">${data.name}</h3>
             <p class="text-sm italic text-gray-500 mt-1">${data.scientificName}</p>
             <div class="flex justify-between">
-            <span class=" cc inline-block bg-green-100 text-green-800 text-xs rounded-full px-2 py-1 mt-1">
+            <span class="inline-block bg-green-100 text-green-800 text-xs rounded-full px-2 py-1 mt-1">
                 ${data.category}
             </span>
             <span class="bg-yellow-100 text-yellow-800 text-sm px-3 py-1 rounded-full">${data.exposition}</span>
             </div>
             <div class="flex justify-between text-sm mt-2">
-                <p class="qq">Quantité : ${data.quantity}</p>
+                <p>Quantité : ${data.quantity}</p>
                 
-                <p class=" pp font-bold">${data.price} DH</p>
+                <p class="font-bold">${data.price} DH</p>
             </div>
             
             <div class="flex gap-2 mt-2">
@@ -413,4 +409,3 @@ return
 }
 ajout_palants();
 afich_carts(plantes_data)
-
