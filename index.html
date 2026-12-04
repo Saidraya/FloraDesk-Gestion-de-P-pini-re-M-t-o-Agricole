@@ -26,7 +26,7 @@
     </div>
 </header>
 <div id="met"></div>
-<section>
+<section> 
     <main id="home"  class="m-4 md:m-10">
         <h1 class="text-xl md:text-2xl font-bold">
             Inventaire de la pépinière
@@ -45,9 +45,10 @@
                 <h1 id="totale_prix" class="text-green-800 text-2xl font-bold">9800 dh</h1>
             </div>
         </div>
+        <div> <button id="test" class="border rounded ">test</button></div>
     </main>
 </section >
-<section id="" class="bg-white rounded-2xl p-5 shadow-sm bg-[url('/image.png')] bg-cover bg-center min-h-[200px] flex items-center">
+<section id="" class="bg-white rounded-2xl p-5 shadow-sm bg-[url('./img/view.png')] bg-cover bg-center min-h-[200px] flex items-center">
     <div class="flex flex-col gap-4 w-full">
         <div class="flex flex-col lg:flex-row items-center gap-4 w-full">
             <div class="flex gap-2 items-end w-full lg:w-1/3">
@@ -144,7 +145,6 @@
 </div>
 <section class="bg-white rounded-xl p-4 shadow-sm">
     <div class="flex items-center gap-2">
-
         <div class="flex-1">
             <input
                 type="text"
@@ -174,12 +174,10 @@
         </div>
     </div>
 </section>
-
-<section id="carts" class="grid grid-cols-2 gap-4 my-8 all sm:grid-cols-3">
+<section id="carts" class="grid grid-cols-5 gap-4 my-8 all sm:grid-cols-4">
 </section>
 <div id="modal-delete" 
      class=" hidden fixed inset-0 z-50 flex items-center justify-center  backdrop-blur-sm p-4">
-
     <div class="w-full max-w-sm rounded-xl border border-slate-700 bg-slate-900 p-6 text-white">
 
         <h2 class="mb-3 text-lg font-bold">Supprimer le joueur ?</h2>
@@ -191,13 +189,11 @@
                     class="rounded-lg bg-slate-700 px-4 py-2 hover:bg-slate-600 btn_cancel_delet">
                 Annuler
             </button>
-
             <button id="confirm-delete"
                     class="rounded-lg bg-red-500 px-4 py-2 hover:bg-red-600">
                 Supprimer
             </button>
         </div>
-
     </div>
 </div>
 <!-- update modal -->
@@ -267,7 +263,6 @@
 <!-- AJOUT MODAL -->
 <div id="modal_ajout" class=" hidden fixed inset-0 flex items-center justify-center bg-black/60 p-4 ">
   <div class="bg-white rounded-xl w-full max-w-lg p-6">
-
     <div class="flex justify-between items-center mb-4">
       <h2  class="text-2xl font-bold">Ajouter la plante</h2>
       <button  aria-label="Fermer" class="text-2xl px-2 cancel_btn">X</button>
@@ -328,9 +323,7 @@
 
   </div>
 </div>
-
     </main>
 </body>
 <script type="module" src="script.js"></script>
-
 </html>

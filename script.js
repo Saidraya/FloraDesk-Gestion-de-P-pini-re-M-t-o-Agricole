@@ -13,14 +13,19 @@ import { all_carts, btn_cancel, modal_edit , btn_cancel_ajout, modal_ajout ,
        import {meteo, get_data} from "./api.js";
        import {key,get, set} from "./cash(localstorage).js"
        let timer = 0;
-       add_meteo("safi");
        const key_plantes = "plantes_key"
-
+add_meteo("safi");
 function met_event(){
+    const def = get(key)
+    console.log(def)
+    add_meteo(def)
     city.addEventListener("change", ()=>{  
+
         search_city.value = "";
         add_meteo(city.value)
+      
     })
+
     search_city.addEventListener("change", ()=>{
         if(search_city.value.trim()){
         add_meteo(search_city.value.trim())
@@ -55,10 +60,7 @@ function afich_meteo(data){
     advice(data)
 }
 console.log(error_msg_not_found.textContent)
-
-
 met_event()
-
 async function add_meteo(ville){
      clearInterval(timer)
     let data = await meteo(ville, error_msg_not_found)
@@ -66,17 +68,14 @@ async function add_meteo(ville){
     set(key, data);
     let data_meteo = get(key)
     afich_meteo(data_meteo)
-
     timer = setInterval( async()=>{
         data = await meteo(ville, error_msg_not_found)
         if(!data){return};
         set(key, data);
      data_meteo= get(key);
     afich_meteo(data_meteo)}, 1800000);
-    
     }
 let plantes_data = get(key_plantes);
-
 if (!plantes_data || !plantes_data.plants) {
     plantes_data = await get_data();
     set(key_plantes, plantes_data);
@@ -253,7 +252,7 @@ plante_who_edited = null;
 let to_save_who_delet = null
 function add_carts(data){
     let card = document.createElement("div")
-    card.className = "border border-gray-200 rounded-xl overflow-hidden bg-white min-h-80";
+    card.className = "hhh border border-gray-200 rounded-xl overflow-hidden bg-white min-h-80";
     card.innerHTML = ` <div class="relative"><img class="w-full h-70 object-cover object-center" src="${data.image}" alt="">
     <span class=" stock absolute top-3 left-3 bg-red-500 text-white px-3 py-1 rounded-full text-xs hidden">
         Stock critique
@@ -263,15 +262,15 @@ function add_carts(data){
             <h3 class="font-bold text-gray-800">${data.name}</h3>
             <p class="text-sm italic text-gray-500 mt-1">${data.scientificName}</p>
             <div class="flex justify-between">
-            <span class="inline-block bg-green-100 text-green-800 text-xs rounded-full px-2 py-1 mt-1">
+            <span class=" cc inline-block bg-green-100 text-green-800 text-xs rounded-full px-2 py-1 mt-1">
                 ${data.category}
             </span>
             <span class="bg-yellow-100 text-yellow-800 text-sm px-3 py-1 rounded-full">${data.exposition}</span>
             </div>
             <div class="flex justify-between text-sm mt-2">
-                <p>Quantité : ${data.quantity}</p>
+                <p class="qq">Quantité : ${data.quantity}</p>
                 
-                <p class="font-bold">${data.price} DH</p>
+                <p class=" pp font-bold">${data.price} DH</p>
             </div>
             
             <div class="flex gap-2 mt-2">
@@ -388,7 +387,7 @@ open_modal(ajout, modal_ajout)
  function afich_carts(data){
     ref.textContent = reference(data);
 total_prix.textContent = data.plants.reduce((acc, item)=>{   
-return acc + item.price;
+return acc + item.price * item.quantity;
 },0)
 total_q.textContent = data.plants.reduce((acc, item)=>{   
 return acc + item.quantity;

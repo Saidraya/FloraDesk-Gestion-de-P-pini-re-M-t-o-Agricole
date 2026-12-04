@@ -38,7 +38,7 @@ export async function meteo(ville, msg_error){
     }
     catch(error){
         console.log(error)
-        return null
+        return null;
     }
 }
 export async function get_data(){
